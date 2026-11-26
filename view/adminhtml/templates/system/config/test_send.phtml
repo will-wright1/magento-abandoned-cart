@@ -1,0 +1,42 @@
+<?php
+/**
+ * Test send button template
+ *
+ * @var \Vanimal\AbandonedCart\Block\Adminhtml\System\Config\TestSend $block
+ */
+?>
+<div id="vanimal_abandonedcart_test_send_result" style="display:none; margin-top:8px;"></div>
+<?= $block->getButtonHtml() ?>
+<script type="text/javascript">
+    require(['jquery'], function ($) {
+        'use strict';
+
+        $('#vanimal_abandonedcart_test_send').on('click', function () {
+            var $btn = $(this),
+                $result = $('#vanimal_abandonedcart_test_send_result');
+
+            $btn.prop('disabled', true).text('Sending…');
+            $result.hide();
+
+            $.ajax({
+                url: '<?= $block->escapeUrl($block->getAjaxUrl()) ?>',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    form_key: window.FORM_KEY
+                },
+                success: function (response) {
+                    $btn.prop('disabled', false).text('Send All 3 Test Emails');
+
+                    $result.css('color', response.success ? 'green' : 'red').text(response.message).show();
+                },
+                error: function () {
+                    $btn.prop('disabled', false).text('Send All 3 Test Emails');
+                    $result
+                        .css('color', 'red').text('Request failed. Check server logs.')
+                        .show();
+                }
+            });
+        });
+    });
+</script>

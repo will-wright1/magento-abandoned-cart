@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!-- Abandoned cart email send log -->
+    <table name="vanimal_abandonedcart_log" resource="default" engine="innodb"
+           comment="Abandoned Cart Email Log">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false"
+                identity="true" comment="Log ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false"
+                comment="Quote ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255"
+                comment="Customer Email"/>
+        <column xsi:type="smallint" name="email_stage" unsigned="true" nullable="false"
+                comment="Email Stage (1, 2, or 3)"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Sent At"/>
+        <column xsi:type="decimal" name="cart_value" scale="4" precision="12"
+                unsigned="false" nullable="false" default="0"
+                comment="Cart Grand Total at Send Time"/>
+        <column xsi:type="smallint" name="converted" unsigned="true" nullable="false"
+                default="0" comment="Converted (0=No, 1=Yes)"/>
+        <column xsi:type="timestamp" name="converted_at" nullable="true"
+                comment="Converted At"/>
+        <column xsi:type="varchar" name="token" nullable="false" length="64"
+                comment="Unique Token for Restore/Unsubscribe"/>
+
+        <column xsi:type="varchar" name="unsubscribe_token" nullable="true" length="64"
+                comment="Token for Unsubscribe Only"/>
+        <column xsi:type="varchar" name="delivery_key" nullable="true" length="32"
+                comment="Unique Quote and Stage Key for New Sends"/>
+        <column xsi:type="varchar" name="delivery_status" nullable="false" length="16" default="sent"
+                comment="Email Delivery Status"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VANIMAL_ABANDONEDCART_LOG_DELIVERY_KEY">
+            <column name="delivery_key"/>
+        </constraint>
+        <index referenceId="VANIMAL_ABANDONEDCART_LOG_UNSUB_TOKEN" indexType="btree">
+            <column name="unsubscribe_token"/>
+        </index>
+        <index referenceId="VANIMAL_ABANDONEDCART_LOG_QUOTE_ID" indexType="btree">
+            <column name="quote_id"/>
+        </index>
+        <index referenceId="VANIMAL_ABANDONEDCART_LOG_CUSTOMER_EMAIL" indexType="btree">
+            <column name="customer_email"/>
+        </index>
+        <index referenceId="VANIMAL_ABANDONEDCART_LOG_TOKEN" indexType="btree">
+            <column name="token"/>
+        </index>
+        <index referenceId="VANIMAL_ABANDONEDCART_LOG_CONVERTED" indexType="btree">
+            <column name="converted"/>
+        </index>
+    </table>
+
+    <!-- Unsubscribe list -->
+    <table name="vanimal_abandonedcart_unsubscribe" resource="default" engine="innodb"
+           comment="Abandoned Cart Email Unsubscribe List">
+        <column xsi:type="int" name="unsubscribe_id" unsigned="true" nullable="false"
+                identity="true" comment="Unsubscribe ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255"
+                comment="Customer Email"/>
+        <column xsi:type="varchar" name="reason" nullable="true" length="255"
+                comment="Unsubscribe Reason"/>
+        <column xsi:type="timestamp" name="unsubscribed_at" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Unsubscribed At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="unsubscribe_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VANIMAL_ABANDONEDCART_UNSUB_EMAIL_UNIQUE">
+            <column name="customer_email"/>
+        </constraint>
+    </table>
+
+</schema>

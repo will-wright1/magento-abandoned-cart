@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::marketing">
+                    <resource id="Vanimal_AbandonedCart::log" title="Abandoned Cart Log"
+                              sortOrder="50"/>
+                    <resource id="Vanimal_AbandonedCart::unsubscribe" title="Abandoned Cart Unsubscribe List"
+                              sortOrder="51"/>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Vanimal_AbandonedCart::config"
+                                      title="Vanimal Abandoned Cart Configuration"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

@@ -1,0 +1,42 @@
+<!--@subject {{trans "Still thinking it over?"}} @-->
+<!--@vars {
+"var customer_name":"Customer Name",
+"var cart_items_html":"Cart Items and Totals",
+"var cart_subtotal_formatted":"Formatted Cart Total",
+"var restore_url":"Restore Cart URL",
+"var unsubscribe_url":"Unsubscribe URL",
+"var store_name":"Store Name",
+"var store_phone":"Store Phone"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<h1>{{trans "Still deciding?"}}</h1>
+<p>{{trans "Hi %name," name=$customer_name}}</p>
+<p>{{trans "The items you picked are still in your saved cart. If you’d like to complete your order, you can return to your cart below."}}</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+    <tbody>
+        {{var cart_items_html}}
+    </tbody>
+</table>
+
+<table class="button" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+            <table class="inner-wrapper" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td><a href="{{var restore_url}}">{{trans "Return to your cart"}}</a></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{depend store_phone}}
+<p>{{trans "Questions about your order? Call us on %phone." phone=$store_phone}}</p>
+{{/depend}}
+
+<p><a href="{{var unsubscribe_url}}">{{trans "Unsubscribe from cart reminders"}}</a></p>
+
+{{template config_path="design/email/footer_template"}}

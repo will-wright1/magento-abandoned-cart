@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Ensure CartItemsRegistry is a singleton so dispatch class and plugin share the same instance -->
+    <type name="Vanimal\AbandonedCart\Model\CartItemsRegistry" shared="true" />
+
+    <!-- Logger configuration -->
+    <type name="Vanimal\AbandonedCart\Cron\SendAbandonedCartEmails">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+    <type name="Vanimal\AbandonedCart\Model\EmailSender">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+    <type name="Vanimal\AbandonedCart\Controller\Cart\Restore">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+    <type name="Vanimal\AbandonedCart\Controller\Cart\UnsubscribePost">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+    <type name="Vanimal\AbandonedCart\Controller\Cart\CaptureEmail">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+    <type name="Vanimal\AbandonedCart\Controller\Adminhtml\Test\Send">
+        <arguments>
+            <argument name="logger" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler</argument>
+        </arguments>
+    </type>
+
+    <!-- Virtual type for custom logger -->
+    <virtualType name="Vanimal\AbandonedCart\Logger\Handler" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">abandoned_cart</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Vanimal\AbandonedCart\Logger\Handler\System</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Vanimal\AbandonedCart\Logger\Handler\System" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/vanimal_abandoned_cart.log</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- UI Component Data Providers for admin grids -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="abandonedcart_log_listing_data_source" xsi:type="string">Vanimal\AbandonedCart\Model\ResourceModel\Log\Grid\Collection</item>
+                <item name="abandonedcart_unsubscribe_listing_data_source" xsi:type="string">Vanimal\AbandonedCart\Model\ResourceModel\Unsubscribe\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Template filter plugin to inject cart items HTML without escaping -->
+    <type name="Magento\Email\Model\Template\Filter">
+        <plugin name="vanimal_abandonedcart_template_filter_plugin"
+                type="Vanimal\AbandonedCart\Plugin\TemplateFilterPlugin"
+                sortOrder="10" />
+    </type>
+
+    <!-- Grid collections -->
+    <type name="Vanimal\AbandonedCart\Model\ResourceModel\Log\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">vanimal_abandonedcart_log</argument>
+            <argument name="resourceModel" xsi:type="string">Vanimal\AbandonedCart\Model\ResourceModel\Log</argument>
+        </arguments>
+    </type>
+    <virtualType name="Vanimal\AbandonedCart\Model\ResourceModel\Unsubscribe\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">vanimal_abandonedcart_unsubscribe</argument>
+            <argument name="resourceModel" xsi:type="string">Vanimal\AbandonedCart\Model\ResourceModel\Unsubscribe</argument>
+        </arguments>
+    </virtualType>
+</config>

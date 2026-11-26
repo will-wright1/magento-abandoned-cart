@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <vanimal_abandonedcart>
+            <general>
+                <enabled>0</enabled>
+                <email1_delay>1</email1_delay>
+                <email2_delay>24</email2_delay>
+                <email3_delay>72</email3_delay>
+                <min_cart_value>0</min_cart_value>
+                <send_window_start>7</send_window_start>
+                <send_window_end>20</send_window_end>
+            </general>
+            <!--
+                Template defaults are intentionally blank.
+                The Email\Template source model expects empty = "use the default from email_templates.xml".
+                Hardcoded fallback IDs live in Model/Config::getTemplateId().
+            -->
+            <email3>
+                <free_delivery_enabled>0</free_delivery_enabled>
+            </email3>
+        </vanimal_abandonedcart>
+    </default>
+</config>

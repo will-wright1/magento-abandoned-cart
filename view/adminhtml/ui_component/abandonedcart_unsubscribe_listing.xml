@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">abandonedcart_unsubscribe_listing.abandonedcart_unsubscribe_listing_data_source</item>
+        </item>
+    </argument>
+
+    <settings>
+        <spinner>abandonedcart_unsubscribe_columns</spinner>
+        <deps>
+            <dep>abandonedcart_unsubscribe_listing.abandonedcart_unsubscribe_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="abandonedcart_unsubscribe_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">unsubscribe_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Vanimal_AbandonedCart::unsubscribe</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="abandonedcart_unsubscribe_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>unsubscribe_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+        <massaction name="listing_massaction" component="Magento_Ui/js/grid/tree-massactions">
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <message translate="true">Are you sure you want to delete the selected unsubscribe entries? This will allow those email addresses to receive abandoned cart emails again.</message>
+                        <title translate="true">Delete</title>
+                    </confirm>
+                    <url path="vanimal_abandonedcart/unsubscribe/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+
+    <columns name="abandonedcart_unsubscribe_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>unsubscribe_id</indexField>
+            </settings>
+        </selectionsColumn>
+
+        <column name="unsubscribe_id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>desc</sorting>
+            </settings>
+        </column>
+
+        <column name="customer_email" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Email Address</label>
+            </settings>
+        </column>
+
+        <column name="reason" sortOrder="30">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Reason</label>
+            </settings>
+        </column>
+
+        <column name="unsubscribed_at" class="Magento\Ui\Component\Listing\Columns\Date"
+                component="Magento_Ui/js/grid/columns/date" sortOrder="40">
+            <settings>
+                <filter>dateRange</filter>
+                <label translate="true">Unsubscribed At</label>
+                <dataType>date</dataType>
+            </settings>
+        </column>
+    </columns>
+</listing>

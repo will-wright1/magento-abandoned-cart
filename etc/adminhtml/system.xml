@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="vanimal_abandonedcart" translate="label" sortOrder="20"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Abandoned Cart</label>
+            <tab>sales</tab>
+            <resource>Vanimal_AbandonedCart::config</resource>
+
+            <group id="general" translate="label" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Enable guest email capture and scheduled recovery emails for this scope.</comment>
+                </field>
+
+                <field id="email1_delay" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email 1 Delay (hours)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Hours after cart abandonment to send the first email.</comment>
+                </field>
+
+                <field id="email2_delay" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email 2 Delay (hours)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Hours after cart abandonment to send the second email.</comment>
+                </field>
+
+                <field id="email3_delay" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email 3 Delay (hours)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Hours after cart abandonment to send the third email.</comment>
+                </field>
+
+                <field id="min_cart_value" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Cart Value</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                    <comment>Minimum cart total in the store's base currency. Use 0 for no minimum.</comment>
+                </field>
+
+                <field id="sender_name" translate="label comment" type="text" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sender Name</label>
+                    <comment>Leave blank to use the store's General Contact sender name.</comment>
+                </field>
+
+                <field id="sender_email" translate="label comment" type="text" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sender Email</label>
+                    <validate>validate-email</validate>
+                    <comment>Leave blank to use the default store email.</comment>
+                </field>
+
+                <field id="send_window_start" translate="label comment" type="text" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sending Window Start (hour)</label>
+                    <validate>validate-number validate-digits-range digits-range-0-23</validate>
+                    <comment>Earliest hour (0–23) to send emails, in store timezone. Default: 7 (7 am).</comment>
+                </field>
+
+                <field id="send_window_end" translate="label comment" type="text" sortOrder="90"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sending Window End (hour)</label>
+                    <validate>validate-number validate-digits-range digits-range-0-23</validate>
+                    <comment>Latest hour (0–23) to send emails, in store timezone. Default: 20 (8 pm).</comment>
+                </field>
+            </group>
+
+            <group id="templates" translate="label" sortOrder="15"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email Templates</label>
+                <comment><![CDATA[Select the email template for each stage. Templates can be customised under <strong>Marketing → Email Templates</strong>.]]></comment>
+
+                <field id="email1_template" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Stage 1 — Reminder</label>
+                    <source_model>Vanimal\AbandonedCart\Model\Config\Source\EmailTemplate</source_model>
+                    <comment>Default: "Abandoned Cart - Email 1 (Reminder)"</comment>
+                </field>
+
+                <field id="email2_template" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Stage 2 — Follow-up</label>
+                    <source_model>Vanimal\AbandonedCart\Model\Config\Source\EmailTemplate</source_model>
+                    <comment>Default: "Abandoned Cart - Email 2 (Follow-up)"</comment>
+                </field>
+
+                <field id="email3_template" translate="label" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Stage 3 — Final Reminder</label>
+                    <source_model>Vanimal\AbandonedCart\Model\Config\Source\EmailTemplate</source_model>
+                    <comment>Default: "Abandoned Cart - Email 3 (Final Reminder)"</comment>
+                </field>
+            </group>
+
+            <group id="email3" translate="label" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email 3 Options</label>
+
+                <field id="free_delivery_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Free Delivery Offer</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show free delivery copy in the final reminder. Configure any free delivery rule separately.</comment>
+                </field>
+            </group>
+
+            <group id="testing" translate="label" sortOrder="30"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Testing</label>
+
+                <field id="test_send" translate="label comment" type="button" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Send Test Emails</label>
+                    <frontend_model>Vanimal\AbandonedCart\Block\Adminhtml\System\Config\TestSend</frontend_model>
+                    <comment>Sends all 3 email stages for the default store view with sample products to the signed-in admin user's email address.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

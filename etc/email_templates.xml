@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="vanimal_abandonedcart_email_1"
+              label="Abandoned Cart - Email 1 (Reminder)"
+              file="abandonedcart_email_1.html"
+              type="html"
+              module="Vanimal_AbandonedCart"
+              area="frontend"/>
+    <template id="vanimal_abandonedcart_email_2"
+              label="Abandoned Cart - Email 2 (Follow-up)"
+              file="abandonedcart_email_2.html"
+              type="html"
+              module="Vanimal_AbandonedCart"
+              area="frontend"/>
+    <template id="vanimal_abandonedcart_email_3_standard"
+              label="Abandoned Cart - Email 3 (Final Reminder)"
+              file="abandonedcart_email_3_standard.html"
+              type="html"
+              module="Vanimal_AbandonedCart"
+              area="frontend"/>
+</config>

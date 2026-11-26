@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Vanimal_AbandonedCart::menu"
+             title="Abandoned Cart"
+             module="Vanimal_AbandonedCart"
+             sortOrder="60"
+             parent="Magento_Backend::marketing"
+             resource="Vanimal_AbandonedCart::log"/>
+
+        <add id="Vanimal_AbandonedCart::log"
+             title="Email Log"
+             module="Vanimal_AbandonedCart"
+             sortOrder="10"
+             parent="Vanimal_AbandonedCart::menu"
+             action="vanimal_abandonedcart/log"
+             resource="Vanimal_AbandonedCart::log"/>
+
+        <add id="Vanimal_AbandonedCart::unsubscribe"
+             title="Unsubscribe List"
+             module="Vanimal_AbandonedCart"
+             sortOrder="20"
+             parent="Vanimal_AbandonedCart::menu"
+             action="vanimal_abandonedcart/unsubscribe"
+             resource="Vanimal_AbandonedCart::unsubscribe"/>
+    </menu>
+</config>

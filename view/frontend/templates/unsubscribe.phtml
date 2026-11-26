@@ -1,0 +1,56 @@
+<?php
+/**
+ * Unsubscribe confirmation page
+ *
+ * @var \Vanimal\AbandonedCart\Block\Unsubscribe $block
+ */
+declare(strict_types=1);
+?>
+<div class="abandonedcart-unsubscribe">
+    <div class="block block-unsubscribe">
+        <div class="block-content">
+            <p class="unsubscribe-intro">
+                <?= $block->escapeHtml(__('Are you sure you want to stop receiving basket reminder emails from us?')) ?>
+            </p>
+
+            <form action="<?= $block->escapeUrl($block->getFormActionUrl()) ?>"
+                  method="post"
+                  id="abandonedcart-unsubscribe-form"
+                  data-mage-init='{"validation":{}}'>
+
+                <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+
+                <input type="hidden" name="token"
+                       value="<?= $block->escapeHtmlAttr($block->getToken()) ?>"/>
+
+                <div class="field reason">
+                    <label for="unsubscribe-reason" class="label">
+                        <span><?= $block->escapeHtml(__('Why are you unsubscribing?')) ?></span>
+                    </label>
+                    <div class="control">
+                        <select name="reason" id="unsubscribe-reason" class="select">
+                            <?php foreach ($block->getReasonOptions() as $value => $label): ?>
+                                <option value="<?= $block->escapeHtmlAttr($value) ?>">
+                                    <?= $block->escapeHtml(__($label)) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <button type="submit" class="action primary" title="<?= $block->escapeHtmlAttr(__('Unsubscribe')) ?>">
+                            <span><?= $block->escapeHtml(__('Unsubscribe')) ?></span>
+                        </button>
+                    </div>
+                    <div class="secondary">
+                        <a href="<?= $block->escapeUrl($block->getBaseUrl()) ?>" class="action back">
+                            <span><?= $block->escapeHtml(__('Cancel')) ?></span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
