@@ -76,26 +76,32 @@ class EmailContent
     private function renderCartItems(array $items, callable $formatPrice): string
     {
         $html = '';
+        $cellStyle = 'padding:10px 8px;border-bottom:1px solid #dde3ea;'
+            . 'vertical-align:top;font-size:14px;line-height:1.4;';
 
         foreach ($items as $item) {
             $name = $this->escaper->escapeHtml((string) $item['name']);
             $quantity = (float) $item['qty'];
             $rowTotal = $this->escaper->escapeHtml($formatPrice((float) $item['row_total']));
-            $image = '';
+            $product = $name;
 
             if (!empty($item['image_url'])) {
-                $image = '<img src="' . $this->escaper->escapeUrl($item['image_url']) . '"'
-                    . ' alt="' . $this->escaper->escapeHtmlAttr((string) $item['name']) . '"'
-                    . ' width="64" height="64" style="display:block;object-fit:contain;" />';
+                $product = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+                    . '<td width="36" style="width:36px;padding:0 6px 0 0;vertical-align:top;">'
+                    . '<img src="' . $this->escaper->escapeUrl($item['image_url']) . '"'
+                    . ' alt="" width="36" height="36" style="display:block;border:0;" />'
+                    . '</td><td style="padding:0;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;">'
+                    . $name . '</td></tr></table>';
             }
 
             $html .= '<tr>'
-                . '<td style="width:64px;padding:12px 8px;border-bottom:1px solid #e5e7eb;">' . $image . '</td>'
-                . '<td colspan="2" style="padding:12px 8px;border-bottom:1px solid #e5e7eb;">'
-                . '<strong>' . $name . '</strong><br />'
-                . $this->escaper->escapeHtml((string) __('Qty: %1', $quantity))
+                . '<th scope="row" colspan="2" align="left" style="' . $cellStyle
+                . 'text-align:left;color:#17212f;font-weight:600;word-break:break-word;overflow-wrap:anywhere;">'
+                . $product . '</th>'
+                . '<td align="center" style="' . $cellStyle . 'text-align:center;white-space:nowrap;">'
+                . $this->escaper->escapeHtml((string) $quantity)
                 . '</td>'
-                . '<td style="padding:12px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #e5e7eb;">'
+                . '<td align="right" style="' . $cellStyle . 'text-align:right;white-space:nowrap;">'
                 . $rowTotal . '</td></tr>';
         }
 
@@ -135,11 +141,15 @@ class EmailContent
 
     private function renderTotalRow(string $label, string $value, bool $emphasis = false): string
     {
+        $cellStyle = 'padding:7px 8px;text-align:right;vertical-align:top;line-height:1.4;'
+            . ($emphasis
+                ? 'font-size:15px;font-weight:700;color:#17212f;background-color:#eaf0f5;border-top:1px solid #dde3ea;'
+                : 'font-size:14px;font-weight:400;color:#344050;background-color:#f6f8fa;');
+
         return sprintf(
-            '<tr style="font-weight:%s;">'
-            . '<td colspan="3" style="padding:6px 8px;text-align:right;">%s</td>'
-            . '<td style="padding:6px 8px;text-align:right;white-space:nowrap;">%s</td></tr>',
-            $emphasis ? '700' : '400',
+            '<tr><th scope="row" colspan="3" align="right" style="%1$s">%2$s</th>'
+            . '<td align="right" style="%1$s">%3$s</td></tr>',
+            $cellStyle,
             $this->escaper->escapeHtml($label),
             $this->escaper->escapeHtml($value)
         );
