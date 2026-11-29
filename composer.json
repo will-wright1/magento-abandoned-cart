@@ -3,6 +3,26 @@
     "description": "Configurable abandoned cart recovery emails for Magento Open Source and Adobe Commerce.",
     "type": "magento2-module",
     "license": "proprietary",
+    "homepage": "https://www.williamjameswright.co.uk/magento-modules/abandoned-cart",
+    "keywords": [
+        "magento2",
+        "magento-open-source",
+        "adobe-commerce",
+        "abandoned-cart",
+        "cart-recovery",
+        "recovery-emails"
+    ],
+    "authors": [
+        {
+            "name": "William James Wright",
+            "homepage": "https://www.williamjameswright.co.uk"
+        }
+    ],
+    "support": {
+        "docs": "https://github.com/will-wright1/magento-abandoned-cart#readme",
+        "issues": "https://github.com/will-wright1/magento-abandoned-cart/issues",
+        "source": "https://github.com/will-wright1/magento-abandoned-cart"
+    },
     "require": {
         "php": "^8.1",
         "ext-intl": "*",

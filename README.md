@@ -1,12 +1,16 @@
 # Magento Abandoned Cart
 
+Built by [William James Wright](https://www.williamjameswright.co.uk).
+
 A standalone Magento 2 extension extracted from the Vanimal abandoned-cart module. It captures guest email addresses on Magento’s standard checkout and sends up to three reminders with an item summary, a cart recovery link and an unsubscribe link. Magento Admin includes delivery and conversion logs, an unsubscribe list, and a test-send button.
+
+## Compatibility
+
+Composer requires PHP 8.1 or later within PHP 8, the PHP Intl extension and Magento 2.4 module dependencies starting with 2.4.4. Use a PHP version supported by your Magento Open Source or Adobe Commerce release. Runtime checks covered Magento Open Source 2.4.9 in production mode on PHP 8.5 with the standard checkout. Verify other version combinations and custom checkouts in staging before enabling reminders.
 
 ## Install
 
-Use Magento Open Source or Adobe Commerce 2.4 with its supported PHP version. The Composer package declares PHP 8.1+ and Magento module versions starting with 2.4.4. Runtime verification targets Magento Open Source 2.4.9 on PHP 8.5. Guest email capture uses the standard Magento checkout email field. Check the integration on a store with a custom checkout before enabling reminders.
-
-Once the package is listed on Packagist, install it from the Magento root:
+Install [the package from Packagist](https://packagist.org/packages/cart-recovery/module-abandoned-cart) from your Magento root. Your existing Magento Composer setup needs no extra repository for this extension.
 
 ```sh
 composer require 'cart-recovery/module-abandoned-cart:^1.0'
@@ -30,6 +34,18 @@ bin/magento cache:clean
 ```
 
 Compile dependency injection and deploy static content as part of the store’s normal production deployment. The extension runs every 20 minutes through Magento’s default cron group.
+
+## Upgrade
+
+For a Composer installation, run from the Magento root:
+
+```sh
+composer update cart-recovery/module-abandoned-cart
+bin/magento setup:upgrade
+bin/magento cache:clean
+```
+
+Run your usual production compilation and static content deployment steps. For a manual installation, replace the module files in `app/code/Vanimal/AbandonedCart` and run the same Magento upgrade and deployment steps. Magento templates saved in Admin retain their custom copy and layout. To adopt the new table headers from a bundled template, load that template and reapply your custom copy.
 
 ## Configure a store
 
@@ -56,3 +72,15 @@ Before switching, record the effective enable, sender, and free delivery setting
 Replace the embedded module with this package in a single deployment. Stop Magento cron and let any active send job finish before replacing the code. Install one copy of `Vanimal_AbandonedCart`, run `setup:upgrade` and your normal deployment steps against the existing database, then restart cron. Verify checkout, cron and the email transport on staging before enabling live reminders.
 
 [Adobe Commerce module packaging](https://developer.adobe.com/commerce/php/development/package/component) · [Enable and upgrade modules](https://developer.adobe.com/commerce/php/development/build/component-management)
+
+## Support and registration
+
+Public downloads, installation and normal use are available without registration. Open [GitHub Issues](https://github.com/will-wright1/magento-abandoned-cart/issues) to report a reproducible issue. For direct setup and compatibility support, [register or submit a support request](https://www.williamjameswright.co.uk/magento-modules?module=abandoned-cart&purpose=support#register-modules). You can register with your first request or use your existing registration email.
+
+Confirm Delete Actions supplies the shared Admin screen starting with v1.3.0. If it’s installed and enabled, open **Stores → Configuration → William James Wright → Module Registration** at Default Config. It lists recognised installed modules, including disabled ones, and prefills versions when Composer provides them. You can use the [shared registration form](https://www.williamjameswright.co.uk/magento-modules?module=abandoned-cart#register-modules) directly and select several modules for the same store.
+
+The form requires an email and a description for support requests. The public store URL is optional. Details are sent on submission, and replies are by email. For package updates, follow the [GitHub tags](https://github.com/will-wright1/magento-abandoned-cart/tags) or [Packagist](https://packagist.org/packages/cart-recovery/module-abandoned-cart).
+
+## Licence
+
+Proprietary, as declared in [composer.json](composer.json).
